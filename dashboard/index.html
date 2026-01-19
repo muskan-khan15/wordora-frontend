@@ -6,6 +6,7 @@
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script src="dashboard.js"></script>
 </head>
 <body>
 
@@ -40,12 +41,8 @@
     <!-- STATS -->
     <section class="stats">
       <div class="stat-card">
-        <h3>124</h3>
+        <h3 id="recommendedCount">124</h3>
         <p>Recommended Jobs</p>
-      </div>
-      <div class="stat-card">
-        <h3>18</h3>
-        <p>Saved Jobs</p>
       </div>
     </section>
 
@@ -53,8 +50,8 @@
     <section class="filter-box">
       <h2>Filter Jobs</h2>
       <div class="filters">
-        <select>
-          <option>Salary</option>
+        <select id="salaryFilter">
+          <option value="">Salary</option>
           <option>30k - 50k</option>
           <option>50k - 100k</option>
           <option>100k+</option>
@@ -67,12 +64,33 @@
           <option>3+ Years</option>
         </select>
 
-        <select>
-          <option>Skills</option>
-          <option>Frontend</option>
-          <option>Backend</option>
-          <option>Full Stack</option>
+        <select id="skillsFilter">
+          <option value="">Skills</option>
+          <option value="HTML">HTML</option>
+          <option value="Bootstrap">Bootstrap</option>
+          <option value="PHP">PHP</option>
+          <option value="C">C</option>
+          <option value="MySQL">MySQL</option>
+          <option value="Linux">Linux</option>
+          <option value="Machine Learning">Machine Learning</option>
+          <option value="Excel">Excel</option>
+          <option value="CSS">CSS</option>
+          <option value="React">React</option>
+          <option value="Python">Python</option>
+          <option value="C++">C++</option>
+          <option value="MongoDB">MongoDB</option>
+          <option value="Networking">Networking</option>
+          <option value="Artificial Intelligence">Artificial Intelligence</option>
+          <option value="AWS">AWS</option>
+          <option value="JavaScript">JavaScript</option>
+          <option value="Node.js">Node.js</option>
+          <option value="Java">Java</option>
+          <option value="Git">Git</option>
+          <option value="Cyber Security">Cyber Security</option>
+          <option value="Data Analysis">Data Analysis</option>
+          <option value="Docker">Docker</option>
         </select>
+
 
         <button>Search</button>
       </div>
@@ -90,7 +108,7 @@
         <p class="job-company">TechSoft Solutions</p>
         <p class="job-location">Karachi, Pakistan</p>
 
-        <div class="job-tags">
+        <div class="job-tags scrollable">
           <span>React</span>
           <span>UI/UX</span>
           <span>Tailwind</span>
@@ -103,7 +121,6 @@
           and responsive design skills.
         </p>
 
-        <button class="apply-btn">Apply</button>
       </div>
 
       <div class="job">
@@ -133,6 +150,8 @@
 
     </section>
 
+    <div class="pagination"></div>
+    
   </main>
 </div>
 
